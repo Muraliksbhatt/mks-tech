@@ -1,0 +1,149 @@
+.projects {
+  width: 100%;
+}
+
+.projects-hero {
+  padding: 4rem 0 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+}
+
+.projects-content {
+  padding: 4rem 0;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.project-card-large {
+  background: #1a1a1a;
+  padding: 2.5rem;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card-large:hover {
+  transform: translateY(-10px);
+  border-color: #00d4ff;
+  box-shadow: 0 15px 35px rgba(0, 212, 255, 0.3);
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.project-header h3 {
+  color: #00d4ff;
+  font-size: 1.8rem;
+  margin: 0;
+  flex: 1;
+}
+
+.project-external-link {
+  color: #b0b0b0;
+  transition: color 0.3s ease;
+  margin-left: 1rem;
+}
+
+.project-external-link:hover {
+  color: #00d4ff;
+}
+
+.project-description {
+  color: #b0b0b0;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+
+.project-tech-stack {
+  margin-bottom: 1.5rem;
+}
+
+.tech-label {
+  color: #888;
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tech-tag {
+  background: rgba(0, 212, 255, 0.1);
+  color: #00d4ff;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.project-button {
+  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  color: #fff;
+  padding: 0.875rem 2rem;
+  border-radius: 5px;
+  text-align: center;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+  align-self: flex-start;
+}
+
+.project-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+}
+
+.github-section {
+  padding: 4rem 0;
+  background: #0f0f0f;
+}
+
+.github-card {
+  background: #1a1a1a;
+  padding: 3rem;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.github-card h2 {
+  color: #fff;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.github-card p {
+  color: #b0b0b0;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card-large {
+    padding: 2rem;
+  }
+
+  .project-header h3 {
+    font-size: 1.5rem;
+  }
+}
+
