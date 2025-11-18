@@ -27,6 +27,8 @@ const profileData = {
   title: "Full Stack Developer & Technology Enthusiast",
   email: "contact@mks-tech.net",
   location: "India",
+  // Add your profile image URL here (can be local path like '/images/profile.jpg' or external URL)
+  profileImage: "", // Example: "/images/profile.jpg" or "https://example.com/profile.jpg"
   bio: "Passionate full-stack developer with expertise in modern web technologies. I love building scalable applications and solving complex problems.",
   skills: [
     "JavaScript", "TypeScript", "React", "Node.js", "Express",

@@ -1,11 +1,29 @@
 import React, { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import axios from 'axios'
+import API_BASE_URL from '../config/api'
 import './Header.css'
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [profileImage, setProfileImage] = useState('/profile.jpg') // Default to local profile image
   const location = useLocation()
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const response = await axios.get(`${API_BASE_URL}/api/profile`)
+        if (response.data.profileImage) {
+          setProfileImage(response.data.profileImage)
+        }
+      } catch (error) {
+        console.error('Error fetching profile:', error)
+        // Keep the default local image if API fails
+      }
+    }
+    fetchProfile()
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,9 +44,21 @@ const Header = () => {
     <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container">
         <Link to="/" className="logo">
-          <span className="logo-text">MKS</span>
-          <span className="logo-dot">.</span>
-          <span className="logo-tech">TECH</span>
+          <img 
+            src={profileImage} 
+            alt="Profile" 
+            className="profile-image-header"
+            onError={(e) => {
+              e.target.style.display = 'none'
+              const fallback = e.target.nextSibling
+              if (fallback) fallback.style.display = 'flex'
+            }}
+          />
+          <span className="logo-text" style={{ display: 'none' }}>
+            <span>MKS</span>
+            <span className="logo-dot">.</span>
+            <span className="logo-tech">TECH</span>
+          </span>
         </Link>
         
         <nav className={`nav ${isMobileMenuOpen ? 'open' : ''}`}>
